@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- SIDEBAR (nav, naam, tagline aur logo JS se bharte hain) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" id="brandMark">R</div>
+        <div class="brand-text">
+          <strong id="brandName">Royal Studio</strong>
+          <span id="brandTagline">Your Personal Creator Workspace</span>
+        </div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" aria-label="Toggle sidebar"></button>
+        <div class="search">
+          <span class="search-icon" id="searchIcon"></span>
+          <input id="searchInput" type="search" placeholder="Search tasks, content, accounts..." />
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeBtn" aria-label="Change theme"></button>
+          <div class="dropdown-wrap">
+            <button class="icon-btn" id="bellBtn" aria-label="Notifications">
+              <span class="dot" id="bellDot"></span>
+            </button>
+            <div class="dropdown" id="notifBox" hidden></div>
+          </div>
+          <div class="profile">
+            <div class="avatar" id="avatar">R</div>
+            <span class="profile-name" id="profileName">Rehan</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view">
+          <div class="page-head">
+            <div>
+              <h1>Dashboard</h1>
+              <p id="todayLabel"></p>
+            </div>
+            <span class="badge-sample">Sample data - sirf preview ke liye</span>
+          </div>
+
+          <div class="stats" id="stats"></div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head"><h2>Social accounts</h2><span class="muted" id="accCount"></span></div>
+              <div id="accounts"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Upcoming content</h2><span class="muted" id="upCount"></span></div>
+              <div id="upcoming"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head"><h2>Daily Tasks</h2><span class="muted" id="taskCount"></span></div>
+              <!-- Naya task: text likho aur Enter dabao -->
+              <form class="task-add" id="taskForm" autocomplete="off">
+                <input class="in" id="taskInput" type="text" maxlength="120" placeholder="Naya task likho aur Enter dabao..." />
+              </form>
+              <div id="tasks"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Recent activity</h2></div>
+              <div id="activity"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAAKI SECTIONS + SETTINGS (JS yahan content daalta hai) -->
+        <section id="view-other" class="view" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Chhota message jo "Saved" dikhata hai -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
